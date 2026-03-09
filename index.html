@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Condomínio Logístico Inteligente</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root{
+      --azul:#0d3b66;
+      --azul-escuro:#08263f;
+      --ciano:#00b4d8;
+      --verde:#2a9d8f;
+      --amarelo:#ffb703;
+      --cinza:#f4f7fb;
+      --texto:#22313f;
+      --branco:#ffffff;
+      --sombra:0 10px 30px rgba(0,0,0,.10);
+      --borda:1px solid rgba(13,59,102,.12);
+    }
+
+    body{
+      background: linear-gradient(180deg,#eef5fb 0%,#f8fbff 100%);
+      color:var(--texto);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar{
+      background: linear-gradient(90deg,var(--azul-escuro),var(--azul));
+      box-shadow: var(--sombra);
+    }
+
+    .hero{
+      background:
+        linear-gradient(135deg, rgba(8,38,63,.95), rgba(13,59,102,.88)),
+        radial-gradient(circle at top right, rgba(0,180,216,.35), transparent 35%);
+      color:#fff;
+      padding: 100px 0 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(255,183,3,.12);
+      right:-80px;
+      top:-80px;
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      padding:.5rem .9rem;
+      border-radius:999px;
+      font-size:.92rem;
+      margin-bottom:1rem;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:24px;
+      box-shadow: var(--sombra);
+    }
+
+    .section-title{
+      font-weight:800;
+      color:var(--azul);
+      margin-bottom:.3rem;
+    }
+
+    .section-subtitle{
+      color:#5b6b79;
+      max-width:850px;
+    }
+
+    .card-padrao{
+      border:none;
+      border-radius:22px;
+      box-shadow: var(--sombra);
+      background:var(--branco);
+      overflow:hidden;
+    }
+
+    .icone-circulo{
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.6rem;
+      background:linear-gradient(135deg,var(--ciano),var(--azul));
+      color:#fff;
+      box-shadow:0 8px 18px rgba(0,180,216,.25);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:.35rem .7rem;
+      border-radius:999px;
+      font-size:.82rem;
+      font-weight:600;
+      background:#eaf6ff;
+      color:var(--azul);
+      margin:.15rem;
+    }
+
+    .mapa-condominio{
+      background:linear-gradient(180deg,#edf7ef 0%,#d9efe1 100%);
+      border-radius:26px;
+      box-shadow:var(--sombra);
+      padding:1.5rem;
+      position:relative;
+      border: var(--borda);
+    }
+
+    .rua{
+      background:#6c757d;
+      color:#fff;
+      border-radius:18px;
+      text-align:center;
+      font-weight:700;
+      padding:.75rem;
+      margin:.75rem 0;
+      letter-spacing:.04em;
+    }
+
+    .bloco-mapa{
+      min-height:170px;
+      border-radius:20px;
+      padding:1rem;
+      color:#fff;
+      position:relative;
+      box-shadow: var(--sombra);
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .bloco-mapa:hover{
+      transform: translateY(-4px);
+    }
+
+    .galpao-1{ background:linear-gradient(135deg,#1d4ed8,#2563eb); }
+    .galpao-2{ background:linear-gradient(135deg,#0f766e,#14b8a6); }
+    .galpao-3{ background:linear-gradient(135deg,#b45309,#f59e0b); color:#1b1b1b; }
+
+    .bloco-neutro{
+      background:linear-gradient(135deg,#334155,#64748b);
+    }
+
+    .bloco-mapa small{
+      display:block;
+      margin-top:.35rem;
+      opacity:.95;
+    }
+
+    .galpao-card{
+      border:none;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow: var(--sombra);
+    }
+
+    .galpao-header{
+      padding:1.25rem 1.25rem 1rem;
+      color:#fff;
+    }
+
+    .grad-1{ background:linear-gradient(135deg,#1d4ed8,#2563eb); }
+    .grad-2{ background:linear-gradient(135deg,#0f766e,#14b8a6); }
+    .grad-3{ background:linear-gradient(135deg,#b45309,#f59e0b); color:#1f2937; }
+
+    .recurso-item{
+      background:#f8fbff;
+      border:1px solid rgba(13,59,102,.08);
+      border-radius:18px;
+      padding:1rem;
+      height:100%;
+    }
+
+    .timeline{
+      position:relative;
+      padding-left:1.3rem;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:8px;
+      top:6px;
+      bottom:6px;
+      width:3px;
+      background:linear-gradient(var(--ciano),var(--azul));
+      border-radius:999px;
+    }
+
+    .timeline-item{
+      position:relative;
+      margin-bottom:1rem;
+      padding-left:1rem;
+    }
+
+    .timeline-item::before{
+      content:"";
+      position:absolute;
+      left:-2px;
+      top:6px;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--amarelo);
+      border:2px solid #fff;
+      box-shadow:0 0 0 3px rgba(255,183,3,.2);
+    }
+
+    .quiz-card{
+      border:none;
+      border-radius:22px;
+      box-shadow: var(--sombra);
+    }
+
+    .opcao-quiz{
+      border:1px solid rgba(13,59,102,.12);
+      border-radius:16px;
+      padding:.9rem 1rem;
+      margin-bottom:.75rem;
+      cursor:pointer;
+      transition:.2s ease;
+      background:#fff;
+    }
+
+    .opcao-quiz:hover{
+      border-color:var(--ciano);
+      background:#f0fbff;
+    }
+
+    .opcao-quiz.selecionada{
+      border-color:var(--azul);
+      background:#e9f4ff;
+      font-weight:600;
+    }
+
+    .caixa-chat{
+      background:#ffffff;
+      border-radius:24px;
+      box-shadow: var(--sombra);
+      overflow:hidden;
+      border: var(--borda);
+    }
+
+    .chat-topo{
+      background:linear-gradient(90deg,var(--azul-escuro),var(--azul));
+      color:#fff;
+      padding:1rem 1.2rem;
+    }
+
+    .chat-corpo{
+      background:linear-gradient(180deg,#f8fbff 0%,#eef6fb 100%);
+      min-height:340px;
+      max-height:420px;
+      overflow-y:auto;
+      padding:1rem;
+    }
+
+    .bolha{
+      max-width:82%;
+      padding:.85rem 1rem;
+      border-radius:18px;
+      margin-bottom:.8rem;
+      line-height:1.5;
+      box-shadow:0 8px 18px rgba(0,0,0,.05);
+    }
+
+    .bolha-ia{
+      background:#fff;
+      border-top-left-radius:6px;
+    }
+
+    .bolha-user{
+      background:#dff6ff;
+      margin-left:auto;
+      border-top-right-radius:6px;
+    }
+
+    .painel-estatistica{
+      background:#fff;
+      border-radius:20px;
+      padding:1rem;
+      box-shadow: var(--sombra);
+      text-align:center;
+      height:100%;
+    }
+
+    .numero-destaque{
+      font-size:2rem;
+      font-weight:800;
+      color:var(--azul);
+    }
+
+    .qr-box{
+      border:2px dashed rgba(13,59,102,.25);
+      background:
+        linear-gradient(45deg,#eef4fa 25%,transparent 25%) -10px 0/20px 20px,
+        linear-gradient(-45deg,#eef4fa 25%,transparent 25%) -10px 0/20px 20px,
+        linear-gradient(45deg,transparent 75%,#eef4fa 75%) -10px 0/20px 20px,
+        linear-gradient(-45deg,transparent 75%,#eef4fa 75%) -10px 0/20px 20px;
+      border-radius:20px;
+      min-height:170px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:700;
+      color:var(--azul);
+      padding:1rem;
+    }
+
+    .footer{
+      background:linear-gradient(90deg,var(--azul-escuro),var(--azul));
+      color:#fff;
+    }
+
+    .btn-logistica{
+      background:linear-gradient(90deg,var(--ciano),var(--azul));
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:.8rem 1.3rem;
+      font-weight:700;
+      box-shadow:0 10px 22px rgba(0,180,216,.25);
+    }
+
+    .btn-logistica:hover{
+      color:#fff;
+      transform:translateY(-1px);
+    }
+
+    .btn-amarelo{
+      background:linear-gradient(90deg,#ffcf33,#ffb703);
+      border:none;
+      color:#1f2937;
+      font-weight:700;
+      border-radius:999px;
+      padding:.8rem 1.3rem;
+    }
+
+    .mini-legenda{
+      font-size:.9rem;
+      color:#5b6b79;
+    }
+
+    .status-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.45rem .8rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:.84rem;
+      background:#eafaf3;
+      color:#0f766e;
+    }
+
+    @media (max-width: 991px){
+      .hero{
+        padding-top:80px;
+      }
+      .bloco-mapa{
+        min-height:140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">
+        <i class="bi bi-box-seam-fill me-2"></i>Condomínio Logístico Inteligente
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menuTopo">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuTopo">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#visao-geral">Projeto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mapa">Mapa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galpoes">Galpões</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tecnologias">Tecnologias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visitantes">Interação</a></li>
+          <li class="nav-item"><a class="nav-link" href="#assistente-ia">Assistente IA</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-logistica" href="#quiz">Explorar desafio</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="hero-badge">
+            <i class="bi bi-cpu-fill"></i>
+            Projeto integrando maquetes, simulação, QR Codes, RA e Arduino
+          </div>
+          <h1 class="display-5 fw-bold mb-3">
+            Condomínio Logístico Inteligente
+          </h1>
+          <p class="lead mb-4">
+            Um projeto educacional de logística no qual três equipes desenvolvem maquetes físicas
+            de sistemas de armazenagem e as conectam em um único condomínio logístico,
+            incorporando automação, recursos digitais e interação com visitantes.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="tag">📦 Sistemas de armazenagem</span>
+            <span class="tag">🤖 Arduino</span>
+            <span class="tag">📲 QR Codes</span>
+            <span class="tag">🧠 Assistente com IA</span>
+            <span class="tag">🕶️ Realidade aumentada</span>
+            <span class="tag">🏭 Condomínio logístico</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#visao-geral" class="btn btn-logistica">Conhecer o projeto</a>
+            <a href="#assistente-ia" class="btn btn-amarelo">Falar com o assistente</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card p-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-stars me-2"></i>Destaques da proposta</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="d-flex gap-3 align-items-start">
+                  <div class="icone-circulo" style="width:54px;height:54px;font-size:1.2rem;">
+                    <i class="bi bi-diagram-3-fill"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Integração entre equipes</h6>
+                    <p class="mb-0 small">As maquetes se conectam em uma narrativa única de condomínio logístico.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="d-flex gap-3 align-items-start">
+                  <div class="icone-circulo" style="width:54px;height:54px;font-size:1.2rem;">
+                    <i class="bi bi-phone-fill"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Interação com visitantes</h6>
+                    <p class="mb-0 small">QR Codes, desafios, quiz e guia digital para enriquecer a visita.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="d-flex gap-3 align-items-start">
+                  <div class="icone-circulo" style="width:54px;height:54px;font-size:1.2rem;">
+                    <i class="bi bi-robot"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Tecnologia aplicada</h6>
+                    <p class="mb-0 small">Automação com Arduino, camadas digitais e apoio didático com IA.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-light-subtle my-4" />
+
+            <div class="d-flex justify-content-between flex-wrap gap-3">
+              <div>
+                <div class="fw-bold fs-4">3</div>
+                <div class="small">equipes</div>
+              </div>
+              <div>
+                <div class="fw-bold fs-4">3</div>
+                <div class="small">galpões</div>
+              </div>
+              <div>
+                <div class="fw-bold fs-4">+4</div>
+                <div class="small">recursos tecnológicos</div>
+              </div>
+              <div>
+                <div class="fw-bold fs-4">1</div>
+                <div class="small">experiência integrada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="visao-geral">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Visão geral do projeto</h2>
+        <p class="section-subtitle">
+          A proposta une maquetes físicas, recursos tecnológicos e uma narrativa integrada de operação.
+          O foco não é apenas mostrar estruturas de armazenagem, mas apresentar como a logística moderna
+          combina espaço, fluxo, automação, informação e tomada de decisão.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-boxes"></i></div>
+            <h5 class="fw-bold">Maquetes físicas</h5>
+            <p class="mb-0">Representação concreta dos sistemas de armazenagem, áreas operacionais, docas e circulação interna.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-badge-ar"></i></div>
+            <h5 class="fw-bold">Camadas digitais</h5>
+            <p class="mb-0">Simulações, realidade aumentada e conteúdos extras para mostrar o que a maquete sozinha não revela.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-motherboard-fill"></i></div>
+            <h5 class="fw-bold">Automação</h5>
+            <p class="mb-0">Mecanismos com Arduino, sensores, LEDs, semáforos, cancelas e esteiras para dar vida ao modelo.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-people-fill"></i></div>
+            <h5 class="fw-bold">Interação com visitantes</h5>
+            <p class="mb-0">Desafios, pontos, QR Codes e assistente com IA para transformar a exposição em experiência guiada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="mapa">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Mapa do condomínio logístico</h2>
+        <p class="section-subtitle">
+          As três equipes se unem em um único espaço. O visitante entende a função de cada galpão,
+          percorre as vias internas, observa as docas e percebe como operações distintas podem coexistir
+          em um mesmo condomínio logístico.
+        </p>
+      </div>
+
+      <div class="mapa-condominio">
+        <div class="row g-3">
+          <div class="col-lg-3">
+            <div class="bloco-mapa bloco-neutro h-100">
+              <h5 class="fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Portaria inteligente</h5>
+              <small>Cancela com servo, controle de acesso, LED de liberação e QR de boas-vindas.</small>
+            </div>
+          </div>
+
+          <div class="col-lg-9">
+            <div class="rua">RUA PRINCIPAL DO CONDOMÍNIO</div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="bloco-mapa galpao-1 h-100" onclick="destacarGalpao('equipe1')">
+              <h5 class="fw-bold">Galpão 1</h5>
+              <div>Armazenagem seletiva e operação convencional</div>
+              <small>Recebimento, porta-paletes, separação, expedição e controle visual.</small>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="bloco-mapa galpao-2 h-100" onclick="destacarGalpao('equipe2')">
+              <h5 class="fw-bold">Galpão 2</h5>
+              <div>Alta densidade e verticalização</div>
+              <small>Drive-in, ganho de ocupação, profundidade e comparação de capacidade.</small>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="bloco-mapa galpao-3 h-100" onclick="destacarGalpao('equipe3')">
+              <h5 class="fw-bold">Galpão 3</h5>
+              <div>Automação e inovação</div>
+              <small>Esteira, sensores, monitoramento e operação tecnológica.</small>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="bloco-mapa bloco-neutro h-100">
+              <h5 class="fw-bold">Área administrativa</h5>
+              <small>Painel central, monitoramento, indicadores e apoio à operação.</small>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="rua">VIAS INTERNAS, SINALIZAÇÃO E FLUXO DE MOVIMENTAÇÃO</div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="bloco-mapa bloco-neutro h-100">
+              <h5 class="fw-bold">Docas compartilhadas</h5>
+              <small>Recebimento, conferência, expedição e simulação de ocupação de docas.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-4 rounded-4 shadow-sm border-0">
+        <i class="bi bi-lightbulb-fill me-2"></i>
+        <strong>Insight didático:</strong> a maquete geral pode ser apresentada como se os visitantes estivessem entrando em um parque logístico real, com visita guiada, missões e interação por estações.
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="galpoes">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Distribuição dos projetos por equipe</h2>
+        <p class="section-subtitle">
+          Cada equipe ganha identidade própria, mas dentro de uma lógica comum. Assim, evita-se repetição
+          e cada maquete brilha em um aspecto específico.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4" id="equipe1">
+          <div class="galpao-card">
+            <div class="galpao-header grad-1">
+              <h4 class="fw-bold mb-1">Equipe 1 — Galpão Operacional Convencional</h4>
+              <p class="mb-0">Porta-paletes, endereçamento, picking e expedição</p>
+            </div>
+            <div class="bg-white p-4">
+              <h6 class="fw-bold">Foco principal</h6>
+              <p>Mostrar a lógica base da armazenagem e do fluxo operacional em um galpão mais tradicional.</p>
+
+              <h6 class="fw-bold">Recursos sugeridos</h6>
+              <ul>
+                <li>QR Codes nas áreas de recebimento, armazenagem e expedição</li>
+                <li>LEDs de status da operação</li>
+                <li>Cancela com servo motor</li>
+                <li>Sensor ultrassônico em doca</li>
+                <li>RA mostrando o fluxo do produto</li>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Recebimento</span>
+                <span class="tag">Picking</span>
+                <span class="tag">Expedição</span>
+                <span class="tag">Controle visual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" id="equipe2">
+          <div class="galpao-card">
+            <div class="galpao-header grad-2">
+              <h4 class="fw-bold mb-1">Equipe 2 — Galpão de Alta Densidade</h4>
+              <p class="mb-0">Verticalização, profundidade e ocupação</p>
+            </div>
+            <div class="bg-white p-4">
+              <h6 class="fw-bold">Foco principal</h6>
+              <p>Representar estruturas com maior densidade de armazenagem e comparar capacidade versus acesso.</p>
+
+              <h6 class="fw-bold">Recursos sugeridos</h6>
+              <ul>
+                <li>Drive-in, push-back ou sistema verticalizado</li>
+                <li>Indicadores luminosos por nível</li>
+                <li>Mini elevador ou mecanismo vertical</li>
+                <li>Simulação comparativa de ocupação</li>
+                <li>RA exibindo profundidade interna da estrutura</li>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Alta densidade</span>
+                <span class="tag">Verticalização</span>
+                <span class="tag">Capacidade</span>
+                <span class="tag">Comparativo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" id="equipe3">
+          <div class="galpao-card">
+            <div class="galpao-header grad-3">
+              <h4 class="fw-bold mb-1">Equipe 3 — Galpão Automatizado</h4>
+              <p class="mb-0">Sensores, esteira e monitoramento inteligente</p>
+            </div>
+            <div class="bg-white p-4">
+              <h6 class="fw-bold">Foco principal</h6>
+              <p>Demonstrar automação, agilidade, monitoramento e integração entre maquete física e camada digital.</p>
+
+              <h6 class="fw-bold">Recursos sugeridos</h6>
+              <ul>
+                <li>Esteira motorizada</li>
+                <li>Sensores de presença e passagem</li>
+                <li>Semáforo logístico</li>
+                <li>Painel ou dashboard da operação</li>
+                <li>RA com indicadores de desempenho</li>
+              </ul>
+
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tag">Automação</span>
+                <span class="tag">Esteira</span>
+                <span class="tag">Dashboard</span>
+                <span class="tag">Inovação</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-padrao p-4 mt-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-link-45deg me-2"></i>Conexão entre os galpões</h5>
+        <p class="mb-0">
+          O mais importante é mostrar que os três galpões não competem entre si, mas se complementam.
+          Juntos, representam diferentes estratégias de armazenagem para diferentes perfis de operação
+          dentro de um mesmo condomínio logístico inteligente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="tecnologias">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Tecnologias integradas ao projeto</h2>
+        <p class="section-subtitle">
+          A combinação entre físico e digital permite transformar a maquete em uma experiência mais rica,
+          visual, interativa e alinhada com a realidade da logística atual.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="recurso-item">
+            <h5 class="fw-bold"><i class="bi bi-qr-code-scan me-2 text-primary"></i>QR Codes</h5>
+            <p>Acesso rápido a explicações, desafios, vídeos, páginas dos galpões e do assistente com IA.</p>
+            <div class="mini-legenda">Uso ideal: sinalização, estações e conteúdos extras.</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="recurso-item">
+            <h5 class="fw-bold"><i class="bi bi-badge-ar-fill me-2 text-info"></i>Realidade aumentada</h5>
+            <p>Camada digital para revelar fluxo, dados, ocupação, profundidade e partes “invisíveis” da operação.</p>
+            <div class="mini-legenda">Uso ideal: estruturas complexas e comparação visual.</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="recurso-item">
+            <h5 class="fw-bold"><i class="bi bi-cpu-fill me-2 text-success"></i>Arduino</h5>
+            <p>LEDs, cancelas, sensores, semáforos, esteiras, mecanismos de elevação e interação física com a maquete.</p>
+            <div class="mini-legenda">Uso ideal: automação simples, visual e confiável.</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="recurso-item">
+            <h5 class="fw-bold"><i class="bi bi-window-stack me-2 text-warning"></i>Simulações</h5>
+            <p>Painéis digitais, fluxos animados, dashboard de indicadores e comparações entre sistemas de armazenagem.</p>
+            <div class="mini-legenda">Uso ideal: mostrar comportamento operacional e tomada de decisão.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3">Automações viáveis para a maquete</h5>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>Simples:</strong> LEDs, buzzer, botões, sensor ultrassônico, cancela com servo.
+              </div>
+              <div class="timeline-item">
+                <strong>Intermediárias:</strong> semáforos logísticos, mini elevador, carrinho em trilho, display LCD.
+              </div>
+              <div class="timeline-item">
+                <strong>Mais avançadas:</strong> esteira motorizada, painel conectado, acionamento por app ou Bluetooth.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3">Função da realidade aumentada</h5>
+            <ul class="mb-0">
+              <li>Mostrar informações técnicas sobre cada sistema</li>
+              <li>Explicar vantagens, limitações e aplicações</li>
+              <li>Exibir fluxo do produto dentro da estrutura</li>
+              <li>Apresentar indicadores como capacidade e giro</li>
+              <li>Complementar a observação física da maquete</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="apresentacao">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Como a apresentação pode acontecer</h2>
+        <p class="section-subtitle">
+          A melhor abordagem é transformar a exposição em uma visita guiada ao condomínio logístico.
+          Assim, o público entende a visão geral e depois mergulha nos detalhes de cada galpão.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-easel2-fill me-2"></i>Roteiro sugerido</h5>
+            <div class="timeline">
+              <div class="timeline-item"><strong>Abertura:</strong> explicar o conceito do condomínio logístico inteligente.</div>
+              <div class="timeline-item"><strong>Mapa geral:</strong> apresentar portaria, vias internas, docas e galpões.</div>
+              <div class="timeline-item"><strong>Equipe 1:</strong> operação convencional, endereçamento e fluxo.</div>
+              <div class="timeline-item"><strong>Equipe 2:</strong> alta densidade, verticalização e ocupação.</div>
+              <div class="timeline-item"><strong>Equipe 3:</strong> automação, monitoramento e inovação.</div>
+              <div class="timeline-item"><strong>Tecnologias:</strong> QR Codes, RA, simulação e Arduino.</div>
+              <div class="timeline-item"><strong>Fechamento:</strong> aprendizados e integração entre armazenagem e tecnologia.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-slides-fill me-2"></i>Slides sugeridos</h5>
+            <ul class="mb-0">
+              <li>Capa do projeto</li>
+              <li>Objetivos</li>
+              <li>Conceito do condomínio</li>
+              <li>Mapa do condomínio</li>
+              <li>Equipe 1</li>
+              <li>Equipe 2</li>
+              <li>Equipe 3</li>
+              <li>Tecnologias integradas</li>
+              <li>Comparativo entre sistemas</li>
+              <li>Conclusão e interação com visitantes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="visitantes">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Interação com as turmas visitantes</h2>
+        <p class="section-subtitle">
+          O visitante não deve apenas observar. Ele pode participar, decidir, responder desafios,
+          ganhar pontos e receber orientações durante a experiência.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-person-walking"></i></div>
+            <h5 class="fw-bold">Visita guiada</h5>
+            <p class="mb-0">Turmas percorrem o condomínio com mediação dos alunos apresentadores.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-patch-question-fill"></i></div>
+            <h5 class="fw-bold">Missões por estação</h5>
+            <p class="mb-0">Cada galpão propõe uma tarefa rápida de análise e decisão logística.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-trophy-fill"></i></div>
+            <h5 class="fw-bold">Gamificação</h5>
+            <p class="mb-0">Os visitantes acumulam pontos, selos e classificações ao longo da visita.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="card-padrao h-100 p-4">
+            <div class="icone-circulo mb-3"><i class="bi bi-robot"></i></div>
+            <h5 class="fw-bold">Assistente com IA</h5>
+            <p class="mb-0">Guia digital que explica, questiona e orienta o percurso pelo projeto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3">Exemplos de missões para visitantes</h5>
+            <ul class="mb-0">
+              <li>Escolher o sistema ideal para um tipo de produto</li>
+              <li>Identificar onde há maior densidade de armazenagem</li>
+              <li>Apontar um risco operacional e sugerir melhoria</li>
+              <li>Decidir em qual galpão uma carga deveria ser alocada</li>
+              <li>Escanear QR Codes para desbloquear pistas e respostas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3">Possíveis classificações dos visitantes</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="status-badge"><i class="bi bi-compass"></i>Explorador Logístico</span>
+              <span class="status-badge"><i class="bi bi-clipboard-data"></i>Analista de Armazenagem</span>
+              <span class="status-badge"><i class="bi bi-diagram-2"></i>Supervisor de Operações</span>
+              <span class="status-badge"><i class="bi bi-stars"></i>Especialista em Logística Inteligente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="quiz">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Exemplo de desafio interativo</h2>
+        <p class="section-subtitle">
+          Este bloco mostra como o visitante pode responder a um quiz rápido durante a exposição.
+          A lógica pode ser replicada com QR Codes em cada galpão.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <div class="quiz-card bg-white p-4">
+            <h5 class="fw-bold mb-3">Desafio do visitante</h5>
+            <p class="mb-3">
+              Uma empresa precisa armazenar grande quantidade de produtos paletizados, com baixa variedade e foco em maximizar ocupação do espaço.
+              Qual sistema tende a ser mais adequado?
+            </p>
+
+            <div class="opcao-quiz" data-opcao="a">A) Porta-paletes convencional com alta seletividade</div>
+            <div class="opcao-quiz" data-opcao="b">B) Sistema de alta densidade, como drive-in</div>
+            <div class="opcao-quiz" data-opcao="c">C) Estocagem espalhada sem critério definido</div>
+            <div class="opcao-quiz" data-opcao="d">D) Área administrativa do condomínio</div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button class="btn btn-logistica" id="btnResponderQuiz">Ver resultado</button>
+              <button class="btn btn-outline-secondary rounded-pill" id="btnResetQuiz">Reiniciar</button>
+            </div>
+
+            <div id="resultadoQuiz" class="mt-4"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card-padrao p-4">
+            <h5 class="fw-bold mb-3">Como usar no evento</h5>
+            <ul class="mb-0">
+              <li>Imprimir um QR Code para cada desafio</li>
+              <li>Posicionar o QR próximo ao galpão correspondente</li>
+              <li>Relacionar o desafio ao conteúdo apresentado</li>
+              <li>Somar pontos por acerto e participação</li>
+              <li>Exibir ranking final em uma tela pública</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="assistente-ia">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Assistente com IA para o evento</h2>
+        <p class="section-subtitle">
+          O assistente pode atuar como guia digital do condomínio logístico, respondendo dúvidas,
+          contextualizando os sistemas de armazenagem e propondo perguntas aos visitantes.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="caixa-chat">
+            <div class="chat-topo d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-robot me-2"></i>LogIA — Assistente do Condomínio</h5>
+                <small>Guia educacional para visitantes do evento</small>
+              </div>
+              <span class="badge text-bg-light text-dark rounded-pill">Simulação</span>
+            </div>
+
+            <div class="chat-corpo" id="chatCorpo">
+              <div class="bolha bolha-ia">
+                Olá! Sou o LogIA. Posso explicar os galpões, sugerir um roteiro de visita,
+                comparar sistemas de armazenagem e propor desafios rápidos. Sobre o que você quer saber?
+              </div>
+            </div>
+
+            <div class="p-3 border-top bg-white">
+              <div class="row g-2">
+                <div class="col-md-9">
+                  <input
+                    type="text"
+                    id="inputChat"
+                    class="form-control rounded-pill py-2 px-3"
+                    placeholder="Digite uma pergunta sobre armazenagem, automação ou o condomínio..."
+                  />
+                </div>
+                <div class="col-md-3 d-grid">
+                  <button class="btn btn-logistica" id="btnEnviarChat">Enviar</button>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-primary rounded-pill sugestao-chat">Explique o Galpão 1</button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill sugestao-chat">Qual sistema tem maior densidade?</button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill sugestao-chat">Quais automações podemos usar?</button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill sugestao-chat">Sugira uma missão para visitantes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card-padrao p-4 h-100">
+            <h5 class="fw-bold mb-3">Papel do assistente no evento</h5>
+            <ul>
+              <li>Explicar conceitos em linguagem acessível</li>
+              <li>Adaptar a profundidade da resposta ao visitante</li>
+              <li>Fazer perguntas e quizzes</li>
+              <li>Estimular a visita aos três galpões</li>
+              <li>Servir como apoio aos alunos apresentadores</li>
+            </ul>
+
+            <hr>
+
+            <h6 class="fw-bold">Fluxo sugerido</h6>
+            <div class="timeline mb-0">
+              <div class="timeline-item">Visitante acessa via QR Code ou tablet</div>
+              <div class="timeline-item">Escolhe tema ou perfil</div>
+              <div class="timeline-item">Recebe explicação ou desafio</div>
+              <div class="timeline-item">É incentivado a visitar outro galpão</div>
+              <div class="timeline-item">Conclui a experiência com pontuação</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="painel">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Painel de acompanhamento do evento</h2>
+        <p class="section-subtitle">
+          Mesmo como demonstração visual, um painel ajuda a mostrar como seria o monitoramento
+          da experiência dos visitantes, o uso dos galpões e as interações com o assistente.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="painel-estatistica">
+            <div class="numero-destaque" id="visitantesTotal">128</div>
+            <div class="fw-semibold">Visitantes simulados</div>
+            <div class="mini-legenda">Total de interações registradas</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="painel-estatistica">
+            <div class="numero-destaque">73%</div>
+            <div class="fw-semibold">Missões concluídas</div>
+            <div class="mini-legenda">Participação ativa no circuito</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="painel-estatistica">
+            <div class="numero-destaque">3</div>
+            <div class="fw-semibold">Galpões integrados</div>
+            <div class="mini-legenda">Experiência única de visita</div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="painel-estatistica">
+            <div class="numero-destaque">41</div>
+            <div class="fw-semibold">Perguntas à IA</div>
+            <div class="mini-legenda">Dúvidas e consultas do público</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-padrao p-4 mt-4">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <h5 class="fw-bold mb-2">Uso recomendado no evento</h5>
+            <p class="mb-0">
+              Esse painel pode ficar aberto em um notebook, monitor ou TV, mostrando o desempenho geral da exposição.
+              Mesmo com dados simulados, ele dá aspecto profissional e reforça a proposta de condomínio logístico inteligente.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-logistica" id="btnAtualizarPainel">
+              <i class="bi bi-arrow-repeat me-2"></i>Atualizar números
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white" id="qrcodes">
+    <div class="container">
+      <div class="mb-4">
+        <h2 class="section-title">Estratégia de QR Codes</h2>
+        <p class="section-subtitle">
+          A padronização dos QR Codes deixa a experiência mais organizada e profissional.
+          Em vez de apenas “um código qualquer”, cada QR tem uma função clara.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card-padrao p-4 h-100">
+            <div class="qr-box mb-3">QR 1<br>Informações do projeto</div>
+            <h5 class="fw-bold">QR Informativo</h5>
+            <p class="mb-0">Abre a página do condomínio, apresenta o projeto, o mapa geral e o conceito das equipes.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-padrao p-4 h-100">
+            <div class="qr-box mb-3">QR 2<br>Desafio ou quiz</div>
+            <h5 class="fw-bold">QR de Missão</h5>
+            <p class="mb-0">Leva o visitante para perguntas rápidas, decisões logísticas e pontuação por participação.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card-padrao p-4 h-100">
+            <div class="qr-box mb-3">QR 3<br>Assistente ou RA</div>
+            <h5 class="fw-bold">QR Interativo</h5>
+            <p class="mb-0">Direciona para o assistente com IA ou ativa a camada de realidade aumentada da maquete.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="fechamento">
+    <div class="container">
+      <div class="card-padrao p-5 text-center">
+        <h2 class="fw-bold mb-3 text-primary">Síntese do conceito</h2>
+        <p class="lead mb-4">
+          O diferencial do projeto está em unir maquete física, fluxo logístico, tecnologia,
+          interação com visitantes e visão sistêmica de operação.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <span class="tag">📦 Estrutura física</span>
+          <span class="tag">🔄 Fluxo operacional</span>
+          <span class="tag">🤖 Automação</span>
+          <span class="tag">📲 Experiência digital</span>
+          <span class="tag">🧠 IA aplicada</span>
+          <span class="tag">👥 Aprendizagem ativa</span>
+        </div>
+
+        <p class="mb-0">
+          Em vez de apenas apresentar maquetes, a turma passa a oferecer uma experiência imersiva de visita a um condomínio logístico inteligente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer py-4">
+    <div class="container text-center">
+      <div class="fw-bold">Condomínio Logístico Inteligente</div>
+      <div class="small opacity-75">
+        Projeto educacional de logística com sistemas de armazenagem, automação, simulação, QR Codes, realidade aumentada e assistente com IA.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =========================
+    // QUIZ
+    // =========================
+    const opcoesQuiz = document.querySelectorAll(".opcao-quiz");
+    const resultadoQuiz = document.getElementById("resultadoQuiz");
+    let opcaoSelecionada = null;
+
+    opcoesQuiz.forEach(opcao => {
+      opcao.addEventListener("click", () => {
+        opcoesQuiz.forEach(item => item.classList.remove("selecionada"));
+        opcao.classList.add("selecionada");
+        opcaoSelecionada = opcao.getAttribute("data-opcao");
+      });
+    });
+
+    document.getElementById("btnResponderQuiz").addEventListener("click", () => {
+      if (!opcaoSelecionada) {
+        resultadoQuiz.innerHTML = `
+          <div class="alert alert-warning rounded-4 border-0 shadow-sm">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Selecione uma alternativa antes de ver o resultado.
+          </div>
+        `;
+        return;
+      }
+
+      if (opcaoSelecionada === "b") {
+        resultadoQuiz.innerHTML = `
+          <div class="alert alert-success rounded-4 border-0 shadow-sm">
+            <h6 class="fw-bold mb-2"><i class="bi bi-check-circle-fill me-2"></i>Resposta correta</h6>
+            Para produtos paletizados com baixa variedade e foco em ocupação, um sistema de alta densidade,
+            como o drive-in, tende a ser mais adequado.
+          </div>
+        `;
+      } else {
+        resultadoQuiz.innerHTML = `
+          <div class="alert alert-danger rounded-4 border-0 shadow-sm">
+            <h6 class="fw-bold mb-2"><i class="bi bi-x-circle-fill me-2"></i>Resposta incorreta</h6>
+            Reflita sobre os critérios: grande volume, baixa variedade e necessidade de maximizar o espaço.
+            Isso aponta para estruturas de maior densidade.
+          </div>
+        `;
+      }
+    });
+
+    document.getElementById("btnResetQuiz").addEventListener("click", () => {
+      opcoesQuiz.forEach(item => item.classList.remove("selecionada"));
+      opcaoSelecionada = null;
+      resultadoQuiz.innerHTML = "";
+    });
+
+    // =========================
+    // CHAT SIMULADO
+    // =========================
+    const inputChat = document.getElementById("inputChat");
+    const btnEnviarChat = document.getElementById("btnEnviarChat");
+    const chatCorpo = document.getElementById("chatCorpo");
+    const sugestoes = document.querySelectorAll(".sugestao-chat");
+
+    function adicionarMensagem(texto, tipo = "ia") {
+      const div = document.createElement("div");
+      div.className = `bolha ${tipo === "ia" ? "bolha-ia" : "bolha-user"}`;
+      div.innerHTML = texto;
+      chatCorpo.appendChild(div);
+      chatCorpo.scrollTop = chatCorpo.scrollHeight;
+    }
+
+    function responderIA(pergunta) {
+      const texto = pergunta.toLowerCase();
+
+      if (texto.includes("galpão 1") || texto.includes("equipe 1")) {
+        return "O Galpão 1 representa uma operação mais convencional, com foco em recebimento, armazenagem seletiva, separação e expedição. É ideal para explicar a lógica base do fluxo logístico e do endereçamento.";
+      }
+
+      if (texto.includes("maior densidade") || texto.includes("densidade")) {
+        return "O Galpão 2 é o mais adequado para discutir maior densidade de armazenagem. Ele permite comparar ganho de ocupação, acesso aos produtos e aplicações de sistemas como drive-in ou estruturas verticalizadas.";
+      }
+
+      if (texto.includes("automa") || texto.includes("arduino")) {
+        return "No projeto, o Arduino pode ser usado para LEDs de status, semáforos de doca, sensores de presença, cancelas com servo motor, esteiras simples e até mecanismos de elevação em miniatura.";
+      }
+
+      if (texto.includes("missão") || texto.includes("desafio")) {
+        return "Uma missão interessante para os visitantes é: analisar um tipo de produto e decidir em qual galpão ele deveria ser armazenado, justificando a escolha com base em densidade, seletividade e fluxo operacional.";
+      }
+
+      if (texto.includes("qr") || texto.includes("qrcode")) {
+        return "Os QR Codes podem ser organizados em três tipos: informativo, desafio e interativo. Assim, o visitante acessa conteúdo, responde missões e conversa com o assistente de forma mais estruturada.";
+      }
+
+      if (texto.includes("realidade aumentada") || texto.includes("ra")) {
+        return "A realidade aumentada funciona bem para mostrar o interior das estruturas, o caminho do produto, indicadores de ocupação e explicações que complementam o que não aparece claramente na maquete física.";
+      }
+
+      return "Posso te ajudar a entender os galpões, sugerir automações com Arduino, comparar sistemas de armazenagem, propor missões para visitantes ou explicar como integrar QR Codes e realidade aumentada no evento.";
+    }
+
+    function enviarPergunta() {
+      const pergunta = inputChat.value.trim();
+      if (!pergunta) return;
+
+      adicionarMensagem(pergunta, "user");
+      inputChat.value = "";
+
+      setTimeout(() => {
+        adicionarMensagem(responderIA(pergunta), "ia");
+      }, 500);
+    }
+
+    btnEnviarChat.addEventListener("click", enviarPergunta);
+
+    inputChat.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") enviarPergunta();
+    });
+
+    sugestoes.forEach(botao => {
+      botao.addEventListener("click", () => {
+        inputChat.value = botao.textContent;
+        enviarPergunta();
+      });
+    });
+
+    // =========================
+    // PAINEL DINÂMICO
+    // =========================
+    document.getElementById("btnAtualizarPainel").addEventListener("click", () => {
+      const valor = Math.floor(Math.random() * 80) + 100;
+      document.getElementById("visitantesTotal").textContent = valor;
+    });
+
+    // =========================
+    // NAVEGAÇÃO PARA GALPÕES
+    // =========================
+    function destacarGalpao(id) {
+      const elemento = document.getElementById(id);
+      if (elemento) {
+        elemento.scrollIntoView({ behavior: "smooth", block: "start" });
+        elemento.style.transition = "box-shadow .3s ease";
+        elemento.style.boxShadow = "0 0 0 4px rgba(0,180,216,.35)";
+        setTimeout(() => {
+          elemento.style.boxShadow = "";
+        }, 1800);
+      }
+    }
+  </script>
+</body>
+</html>
